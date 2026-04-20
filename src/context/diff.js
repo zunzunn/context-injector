@@ -2,7 +2,7 @@
 export function matchesGlob(filepath, pattern) {
   if (pattern === filepath) return true;
   const regex = new RegExp(
-    '^' + pattern.replace(/\./g, '\\.').replace(/\*/g, '.*') + '$'
+    '^' + pattern.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$'
   );
   return regex.test(filepath);
 }
