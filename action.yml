@@ -1,0 +1,31 @@
+name: "Context Injector"
+description: "Bundles PR description, diffs, and CI failures into a markdown comment for LLM review"
+author: "Context Injector"
+
+inputs:
+  github_token:
+    description: "GitHub token for API calls (defaults to github.token)"
+    required: false
+    default: "${{ github.token }}"
+  github_app_id:
+    description: "GitHub App ID for App-based auth (alternative to token)"
+    required: false
+  github_app_private_key:
+    description: "GitHub App private key (PEM)"
+    required: false
+  max_files:
+    description: "Max number of changed files to include in diff snippets"
+    required: false
+    default: "10"
+  exclude_patterns:
+    description: "Comma-separated glob patterns of files to exclude from diffs"
+    required: false
+    default: "package-lock.json,*.min.js,*.map"
+
+runs:
+  using: "node20"
+  main: "src/index.js"
+
+branding:
+  icon: "git-pull-request"
+  color: "blue"
