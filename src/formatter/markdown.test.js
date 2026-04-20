@@ -36,7 +36,7 @@ describe('markdown formatter', () => {
     };
 
     const section = formatPrSection(prData);
-    assert.ok(!section.includes('>') || section.split('>').length <= 2);
+    assert.ok(!section.includes('> '));
   });
 
   it('formats file diff section with filename and patch', () => {

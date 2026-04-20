@@ -15,7 +15,7 @@ export function formatPrSection(pr) {
   const timestamp = formatTimestamp(pr.updatedAt);
   const lines = [
     `### PR: **${pr.title}** by @${pr.author}`,
-    `_${pr.headRef} → ${pr.baseRef}_${timestamp ? ` · ${timestamp}` : ''}\n`,
+    `\`${pr.headRef} → ${pr.baseRef}\`${timestamp ? ` · ${timestamp}` : ''}\n`,
   ];
 
   if (pr.hasDescription && pr.body) {
