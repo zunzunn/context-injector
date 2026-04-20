@@ -1,7 +1,7 @@
 {
   "name": "context-injector",
   "version": "1.0.0",
-  "description": "Bundles PR context for LLM review",
+  "description": "Bundles PR description, diffs, and CI failures into a markdown comment for LLM review",
   "main": "src/index.js",
   "type": "module",
   "scripts": {

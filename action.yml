@@ -23,7 +23,7 @@ inputs:
     default: "package-lock.json,*.min.js,*.map"
 
 runs:
-  using: "node20"
+  using: "node22"
   main: "src/index.js"
 
 branding:
