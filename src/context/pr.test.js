@@ -23,6 +23,7 @@ describe('pr', () => {
     assert.strictEqual(result.baseRef, 'main');
     assert.strictEqual(result.number, 42);
     assert.strictEqual(result.updatedAt, '2026-04-20T10:00:00Z');
+    assert.strictEqual(result.hasDescription, true);
   });
 
   it('handles null body', () => {

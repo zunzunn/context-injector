@@ -1,5 +1,3 @@
-import * as github from '@actions/github';
-
 export function extractPrData(pr) {
   return {
     title: pr.title ?? '',
