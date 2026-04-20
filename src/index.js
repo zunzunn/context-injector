@@ -9,7 +9,7 @@ import { postComment } from './comment.js';
 
 async function run() {
   const config = getConfig();
-  const ctx = github.getContext();
+  const ctx = github.context;
 
   const owner = ctx.repo.owner;
   const repo = ctx.repo.repo;
