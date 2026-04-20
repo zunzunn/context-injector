@@ -28,8 +28,9 @@ export async function fetchLatestCiRun(octokit, owner, repo, ref) {
     per_page: 100,
   });
 
+  const failures = extractFailingChecks(checkRuns.check_runs ?? []);
   return {
-    failures: extractFailingChecks(checkRuns.check_runs ?? []),
-    formatted: formatFailures(extractFailingChecks(checkRuns.check_runs ?? [])),
+    failures,
+    formatted: formatFailures(failures),
   };
 }
